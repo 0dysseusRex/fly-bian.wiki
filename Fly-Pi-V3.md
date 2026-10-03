@@ -24,10 +24,20 @@ Visible on the PCB (for orientation only - pinmux and drivers still to be confir
 
 - Marked **Fly-PI3**
 - Ethernet + USB-A, fan header, reset
-- M.2-style **FLY-M2WE** wireless module with antenna connector
+- M.2-style **FLY M2** socket (private FLY modules only)
 - Large supercapacitor module on some units
 
-Fill-in hardware table, UART baud, storage (eMMC vs SD), and power rules will land in the board README during bring-up. Do not invent overlays from photos alone.
+### M2 module variants (all must work)
+
+| Module | Wi-Fi | Module storage |
+| --- | --- | --- |
+| M2 2.4G Wi-Fi only | 2.4 GHz | None (use onboard MicroSD for OS) |
+| **M2WE** | 2.4 + 5 GHz | 16 GB eMMC |
+| **M2WS** | 2.4 + 5 GHz | 16 GB soldered TF on the module |
+
+Fly-bian images must support SD-only, SD + Wi-Fi M2, M2WE boot, and M2WS boot. When an onboard MicroSD is present, use it as the default store for **gcode** and **timelapse** videos so a 16 GB module is not filled with print data.
+
+Fill-in hardware table, UART baud, and exact `mmcblk` paths will land in the board README during bring-up. Do not invent overlays from photos alone.
 
 ## Until images exist
 
