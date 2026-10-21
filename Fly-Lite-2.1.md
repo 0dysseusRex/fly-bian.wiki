@@ -2,7 +2,7 @@
 
 ![Fly Lite 2.1](https://raw.githubusercontent.com/0dysseusRex/fly-bian/main/docs/boards/fly-lite-2.1/fly-lite-2.1.jpg)
 
-**Status:** Supported - use Fly-bian **1.0** (or newer) images whose names contain `Fly-Lite-2.1`.
+**Status:** Supported - use Fly-bian **1.06** (or newer) images whose names contain `Fly-Lite-2.1`.
 
 Deep hardware notes in the repo: [docs/boards/fly-lite-2.1/README.md](https://github.com/0dysseusRex/fly-bian/blob/main/docs/boards/fly-lite-2.1/README.md).
 
@@ -49,6 +49,6 @@ fly-grumpy-rotate  # Simple-AF / GrumpyScreen
 
 ## Do not flash
 
-- Fly Pi V3 images (when they exist)
+- Fly Pi V3 images (`Fly-Pi-V3` in the filename)
 - Raspberry Pi OS, Mainsail OS
 - Stock Orange Pi Lite images (wrong card-detect / no Fly DTB) except for recovery experiments
