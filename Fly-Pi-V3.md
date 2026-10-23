@@ -53,7 +53,7 @@ The 2.4 GHz-only M2 cannot join a 5 GHz network. That module is not on the bench
 4. Do **not** pulse DTR/RTS on the USB-UART.
 5. For GrumpyScreen, use the **Fly HDMI cable** (HDMI framebuffer + USB touch). The SPI TFT is a second framebuffer and stays blank.
 6. Do **not** unmask `systemd-udev-trigger`.
-7. Simple-AF / KIAUH after login: `fly-start` or `fly-kiauh`. KIAUH Spoolman needs Docker first — [spoolman.md](../boards/fly-pi-v3/spoolman.md).
+7. Simple-AF / KIAUH after login: `fly-start` or `fly-kiauh`. KIAUH Spoolman needs Docker first — [spoolman.md](https://github.com/0dysseusRex/fly-bian/blob/main/docs/boards/fly-pi-v3/spoolman.md).
 
 ## After login
 
@@ -72,7 +72,7 @@ sudo fly-media-sd disable                # unbind before unplugging extra media
 
 ## Known limits
 
-See [untested.md](../boards/fly-pi-v3/untested.md). Short list: RS232 not electrically tested, micro-HDMI jack as a monitor not plugged, ADXL/RRF header has no sensor attached, Type-C USB gadget and HDMI audio not tested, 2.4-only M2 not labbed, extra USB storage when the OS is on the onboard TF is not labbed, `systemd-udev-trigger` stays masked. **1.05** turns overlay `fly-pi-v3-sd` on by default (SD-only and eMMC first boot both proven). Stock **1.0** SD-only boot still needs that overlay copied onto `FLY-SETUP`.
+See [untested.md](https://github.com/0dysseusRex/fly-bian/blob/main/docs/boards/fly-pi-v3/untested.md). Short list: RS232 not electrically tested, micro-HDMI jack as a monitor not plugged, ADXL/RRF header has no sensor attached, Type-C USB gadget and HDMI audio not tested, 2.4-only M2 not labbed, extra USB storage when the OS is on the onboard TF is not labbed, `systemd-udev-trigger` stays masked. **1.05** turns overlay `fly-pi-v3-sd` on by default (SD-only and eMMC first boot both proven). Stock **1.0** SD-only boot still needs that overlay copied onto `FLY-SETUP`.
 
 ## Do not flash
 
