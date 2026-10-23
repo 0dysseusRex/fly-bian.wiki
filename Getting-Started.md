@@ -23,7 +23,7 @@ This walkthrough is written around **Fly Lite 2.1**. Fly Pi V3 uses the same bur
 
 ## Step 1 - Choose an image
 
-Download from [Releases](https://github.com/0dysseusRex/fly-bian/releases). Lite 2.1 current is **1.06** (`v1.06`). Pi V3 current is **1.0** (`v1.0-pi-v3`). Pick **one** flavor:
+Download from [Releases](https://github.com/0dysseusRex/fly-bian/releases). Lite 2.1 current is **1.06** (`v1.06`). Pi V3 current is **1.05** (`v1.05-pi-v3`). Pick **one** flavor:
 
 | File name contains | Choose this if... |
 | --- | --- |
@@ -114,8 +114,9 @@ Notes:
 - `USER_NAME` must be lowercase (this is your SSH login).
 - Leave `USE_STATIC=0` unless you know you need a fixed IP.
 - Passwords in this file are **plaintext** - do not share the card after editing.
-- On **Simple-AF** you can also set `INSTALL_CMD`, `AUTO_CAMERAS`, `ENABLE_GRUMPYSCREEN`, `INSTALL_BOOT_DISPLAY` (see comments in the file).
-- On **KIAUH**, Wi-Fi/accounts are enough; finish Klipper with `fly-kiauh` after login.
+- `SERIAL_CONSOLE=Yes` keeps the Type-C login. Set `No` only after SSH or HDMI works; it is ignored while root and user are still `Your…`.
+- On **Simple-AF** the file also has `INSTALL_CMD`, `AUTO_CAMERAS`, `ENABLE_GRUMPYSCREEN`, `INSTALL_BOOT_DISPLAY` (see comments in that image's file). The base image does not.
+- On **KIAUH**, Wi-Fi/accounts/`SERIAL_CONSOLE` are enough; finish Klipper with `fly-kiauh` after login.
 
 Save the file. **Eject `FLY-SETUP` safely.**
 
@@ -213,6 +214,20 @@ fly-crowsnest-add-cams
 
 ---
 
+## Keep printer data — update helpers without a new flash
+
+After the board is running, Fly-bian scripts and overlays can update over SSH. That does **not** replace the kernel, DTB, or U-Boot, and it does not rewrite `~/printer_data`.
+
+```bash
+sudo flybian-update
+```
+
+If a change really needs a new image (bootloader, partitions), that command **stops** and tells you to copy `printer_data` off, flash, then copy it back.
+
+Full how-to: [Update Fly-bian over SSH](https://github.com/0dysseusRex/fly-bian/blob/main/docs/howto-update.md).
+
+---
+
 ## Common mistakes
 
 | Mistake | What to do instead |
@@ -230,4 +245,4 @@ fly-crowsnest-add-cams
 ## Next pages
 
 - [Fly Lite 2.1](Fly-Lite-2.1) - board-specific tips
-- [Fly Pi V3](Fly-Pi-V3) - H618 board tips and 1.0 images
+- [Fly Pi V3](Fly-Pi-V3) - H618 board tips and 1.05 images
